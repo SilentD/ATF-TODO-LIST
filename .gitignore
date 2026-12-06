@@ -1,11 +1,12 @@
 .*
-.git
+/.git
 .env
-.streamlit/
-__pychache__/
+/.streamlit/
+/__pychache__/
 venv/
-repositories/__pychache__/
-utils/__pychache__/
+
+/repositories/__pychache__/
+/utils/__pychache__/
 
 
 

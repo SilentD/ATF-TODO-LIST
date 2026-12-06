@@ -1,4 +1,3 @@
-from sqlalchemy import True_
 import streamlit as st
 from datetime import date, datetime
 from repositories.todo_repository import TodoRepositoryV4, MILESTONES
