@@ -1,3 +1,4 @@
+from requests import session
 import streamlit as st
 from datetime import date, datetime
 from repositories.todo_repository import TodoRepository
@@ -6,8 +7,8 @@ st.set_page_config(page_title="ATF Cohort 1 - Team Task Board", page_icon="📋"
 
 repo = TodoRepository()
 
-st.title("📋 ATF AI Challenge — Live Coordination & Pace Hub")
-st.caption("Streamlit + MongoDB Task Hub with Critical Info Table View & Task Detail Modals")
+st.title("📋The Problem Chasers — Live Coordination & Pace Hub")
+st.caption("")
 
 TEAM_ROLES = [
     "Final Year CS",
@@ -221,10 +222,14 @@ else:
 
     for task in tasks:
         r1, r2, r3, r4, r5, r6 = st.columns([1, 3, 1.8, 2, 1.2, 1.2])
-
+        due=task.get("due_date")
+        today= date.today()
+        
         # 1. Status Badge
         with r1:
-            st.caption(f"`{task.get('status', 'Planned')}`")
+            status=task.get("status")
+            expiry = "Expired" if  (str(status) != "Completed") and (today < date.fromisoformat(str(due))) else ""
+            st.caption(f"`{task.get('status', 'Planned')} ` {expiry.upper()}")
 
         # 2. Title + Blocker Indicator
         with r2:
